@@ -1,5 +1,5 @@
 /* TOEIC Quest Service Worker — 网络优先生存，断网回退缓存 */
-const CACHE = "toeic-quest-v24";
+const CACHE = "toeic-quest-v25";
 const ASSETS = [
   "./",
   "./index.html",
