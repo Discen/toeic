@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b0f1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>TOEIC Quest · 托业闯关</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="phone">
+  <header class="topbar">
+    <div class="tb-left">
+      <button class="chip icon menu-btn" id="menuBtn" aria-label="打开菜单">☰</button>
+      <div class="brand">TOEIC<span>QUEST</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip" id="chipXp">⚡ 0</span>
+      <span class="chip" id="chipStreak">🔥 0</span>
+      <button class="chip icon" id="btnSound" aria-label="音效开关">🔊</button>
+    </div>
+  </header>
+
+  <main id="view" class="view"></main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-tab="home">
+      <span class="ico">🏠</span><span>学习</span>
+    </button>
+    <button class="tab" data-tab="library">
+      <span class="ico">📚</span><span>题库</span>
+    </button>
+    <button class="tab" data-tab="mock">
+      <span class="ico">📝</span><span>模考</span>
+    </button>
+    <button class="tab" data-tab="stats">
+      <span class="ico">📊</span><span>统计</span>
+    </button>
+    <button class="tab" data-tab="me">
+      <span class="ico">🏅</span><span>我的</span>
+    </button>
+  </nav>
+</div>
+
+<div class="drawer" id="drawer">
+  <aside class="drawer-panel" id="drawerPanel">
+    <div class="dp-head">
+      <div class="dp-avatar">TQ</div>
+      <div class="grow">
+        <div class="dp-name" id="dpLevel">LV.1 · 新手</div>
+        <div class="small dim" id="dpXp">0 XP</div>
+      </div>
+    </div>
+    <div class="bar" style="margin:12px 0 4px"><i id="dpBar" style="width:0%"></i></div>
+
+    <nav class="dp-nav" id="dpNav">
+      <div class="dp-sec">学习</div>
+      <button data-nav="home"><span>🏠</span>学习首页</button>
+      <button data-nav="listen"><span>🎧</span>听力训练</button>
+      <button data-nav="read"><span>📖</span>阅读训练</button>
+      <button data-nav="grammar"><span>✏️</span>语法填空</button>
+      <button data-nav="vocab"><span>🗂️</span>词汇库</button>
+      <div class="dp-sec">练习</div>
+      <button data-nav="mock"><span>📝</span>模拟测验</button>
+      <button data-nav="wrong"><span>📕</span>错题本</button>
+      <button data-nav="ach"><span>🏆</span>成就中心</button>
+      <div class="dp-sec">数据与设置</div>
+      <button data-nav="stats"><span>📊</span>学习统计</button>
+      <button data-nav="bank"><span>📚</span>题库管理</button>
+      <button data-nav="wordmgr"><span>🔤</span>词汇管理</button>
+      <button data-nav="account"><span>👤</span>账号与用户</button>
+      <button data-nav="me"><span>⚙️</span>设置</button>
+    </nav>
+
+    <div class="dp-foot small dim">底部 5 个标签是主入口 · 这里是全部功能</div>
+  </aside>
+  <div class="drawer-mask" id="drawerMask"></div>
+</div>
+
+<div class="auth" id="authGate" hidden></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data-listening.js"></script>
+<script src="js/data-part1.js"></script>
+<script src="js/data-reading.js"></script>
+<script src="js/data-part6.js"></script>
+<script src="js/data-grammar.js"></script>
+<script src="js/data-vocab.js"></script>
+<script src="js/content.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+/* 注册 SW：新版本就绪后自动刷新一次，避免停留在旧缓存 */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+    reg.update().catch(function () {});
+  }).catch(function () {});
+  var swReloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (swReloaded) return;
+    if (sessionStorage.getItem("sw_reloaded") === "1") return;
+    swReloaded = true;
+    sessionStorage.setItem("sw_reloaded", "1");
+    location.reload();
+  });
+}
+</script>
+</body>
+</html>
